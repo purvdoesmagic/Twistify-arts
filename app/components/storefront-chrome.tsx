@@ -3,6 +3,7 @@
 import { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
+import { ChatWidget } from "./chat-widget";
 import { RevealObserver } from "./reveal-observer";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -25,6 +26,7 @@ export function StorefrontChrome({ children }: Readonly<{ children: React.ReactN
         {children}
       </div>
       <SiteFooter />
+      <ChatWidget />
       <RevealObserver />
     </ReactLenis>
   );

@@ -65,6 +65,7 @@ Open **http://localhost:3000**. That's it: no `.env` file and no database needed
 - 🧺 **Basket** saved in the browser, capped at 10 per piece and 20 pieces per order (the same limits are enforced on the server)
 - 💳 **Checkout** with Razorpay, plus Indian phone number and PIN code validation
 - 👤 **Accounts**: sign up, log in, forgot / reset password by email, order history
+- 💬 **AI shopping assistant**: a Gemini chat widget that recommends pieces from the live catalog, answers policy questions, and looks up the signed-in shopper's orders, and acts as customer care: it collects the details of a damaged item, refund, return, cancellation or delivery problem and, once the shopper confirms, saves a support request (reference `TA-XXXXXX`) and emails it to the studio. All through Gemini function calling; it never approves refunds itself
 - 📄 **Help pages**: About, Contact, FAQ, and shipping, refund, privacy and terms policies
 
 **For the studio**
@@ -95,6 +96,7 @@ Open **http://localhost:3000**. That's it: no `.env` file and no database needed
 | Database | [MongoDB](https://www.mongodb.com/) via [Mongoose 9](https://mongoosejs.com/) |
 | Auth | [Auth.js (NextAuth v5)](https://authjs.dev/), email + password, JWT sessions |
 | Payments | [Razorpay](https://razorpay.com/docs/) Orders API + webhooks |
+| AI assistant | [Gemini API](https://ai.google.dev/gemini-api/docs) (REST, function calling) |
 | Email | [Nodemailer](https://nodemailer.com/) (Gmail) or [Resend](https://resend.com/) |
 
 ---
@@ -149,6 +151,8 @@ All of them live in `.env.local`. [`.env.example`](.env.example) lists every one
 | `RESEND_API_KEY` | Emails (alternative) | Used only when Gmail isn't set |
 | `ORDER_NOTIFICATION_EMAIL` | Emails | Where new-order alerts go |
 | `ORDER_NOTIFICATION_FROM` | Emails via Resend | Sender address, once your domain is verified in Resend |
+| `GEMINI_API_KEY` | Chat assistant | Free key from [AI Studio](https://aistudio.google.com/apikey). Widget answers "not set up" without it |
+| `GEMINI_MODEL` | Chat assistant | Optional, defaults to `gemini-3.5-flash-lite` |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `seed:admin`, `reset:admin` | Only read by the scripts, never by the website |
 
 > [!CAUTION]
